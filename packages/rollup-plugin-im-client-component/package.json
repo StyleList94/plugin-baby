@@ -54,7 +54,7 @@
   "devDependencies": {
     "@plugin-baby/eslint-config": "workspace:*",
     "@plugin-baby/typescript-config": "workspace:*",
-    "@types/node": "^24.13.3",
+    "@types/node": "^26.6.12",
     "@types/picomatch": "^4.0.3",
     "rollup": "^4.62.2",
     "tsdown": "^0.23.11",
