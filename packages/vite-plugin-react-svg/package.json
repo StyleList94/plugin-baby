@@ -42,6 +42,9 @@
   "files": [
     "dist"
   ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "peerDependencies": {
     "react": ">=18.0.0",
     "vite": ">=6.0.0"

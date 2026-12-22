@@ -22,7 +22,7 @@ Let your components say `'use client'` themselves
 
 ### Requires
 
-- Node.js 20+
+- Node.js 22.12+
 
 ### Installation
 
