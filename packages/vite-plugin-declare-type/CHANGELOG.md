@@ -1,5 +1,11 @@
 # @stylelish/vite-plugin-declare-type
 
+## 3.1.0
+
+### Minor Changes
+
+- c63f841: Require Node.js 22.12+
+
 ## 3.0.0
 
 ### Major Changes

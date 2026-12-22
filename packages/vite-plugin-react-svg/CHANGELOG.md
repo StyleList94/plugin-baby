@@ -1,5 +1,11 @@
 # @stylelish/vite-plugin-react-svg
 
+## 2.1.0
+
+### Minor Changes
+
+- c63f841: Require Node.js 22.12+
+
 ## 2.0.0
 
 ### Major Changes
