@@ -50,8 +50,8 @@
     "@plugin-baby/eslint-config": "workspace:*",
     "@plugin-baby/typescript-config": "workspace:*",
     "@types/node": "^24.13.3",
-    "tsdown": "^0.22.9",
-    "typescript": "^6.0.3",
+    "tsdown": "^0.23.11",
+    "typescript": "^7.1.2",
     "vite": "^8.1.5",
     "vitest": "^4.1.10"
   }

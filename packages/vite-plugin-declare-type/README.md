@@ -22,7 +22,7 @@ Zero-config TypeScript declaration file generator for Vite library mode
 ### Requires
 
 - Vite 7.0.0+
-- TypeScript 5.0.0+
+- TypeScript 7.1.0+ (use `@stylelish/vite-plugin-declare-type@2` with TypeScript 5 or 6)
 
 ### Install
 
@@ -79,6 +79,10 @@ This ensures:
   - Run `tsc --noEmit` first for comprehensive type checking
 
 ## Troubleshooting
+
+### "Some declarations were not generated"
+
+TypeScript could not write a declaration for the listed files, usually because an inferred type refers to a package you do not depend on directly (TS2883). Add an explicit type annotation to the reported export.
 
 ### Declarations not generated
 

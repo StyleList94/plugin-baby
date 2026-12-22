@@ -26,7 +26,8 @@ Public plugins publish under `@stylelish/*`; internal-only configs stay under `@
 ## Gotchas
 
 - tsdown bundles all deps not marked never-bundle — peer deps like `rollup` or `vite` must be listed in `deps.neverBundle` (tsdown 0.22+; `external` is deprecated)
-- typescript 7 crashes tsdown's d.ts generation (`rolldown-plugin-dts`: `useCaseSensitiveFileNames` TypeError) — pin `typescript@^6` in package devDeps until fixed
+- `_eslint-config` stays on `typescript@^6` while every other package uses 7.1+ — `typescript-eslint` needs the old compiler API (peer `<6.1.0`)
+- typescript 7.1 has no API at its root export — import from `typescript/sync`
 - Rolldown (Vite 8): `inlineDynamicImports` output option is deprecated/ignored — use `rollupOptions.codeSplitting: false` for single-file outputs
 - JSDoc blocks (`/** */`) survive tsdown bundling into `dist/*.mjs` and `.d.mts` — write JSDoc in English; `//` line comments are stripped, so Korean is fine there
 - Vite may convert single quotes to double quotes in build output — idempotency checks in plugins should handle both quote styles
