@@ -7,3 +7,7 @@ allowBuilds:
 
 publicHoistPattern:
   - 'eslint*'
+overrides:
+  'minimatch@^10': ^11.0.8
+minimumReleaseAgeExclude:
+  - eslint-config-stylish
