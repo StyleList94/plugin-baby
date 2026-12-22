@@ -3,7 +3,14 @@ import type { Plugin, ResolvedConfig } from 'vite';
 import path from 'node:path';
 import { styleText } from 'node:util';
 
-import ts from 'typescript';
+import {
+  API,
+  formatDiagnostics,
+  JsxEmit,
+  ModuleKind,
+  ModuleResolutionKind,
+  ScriptTarget,
+} from 'typescript/sync';
 
 export default function sexyDeclareType(): Plugin {
   let config: ResolvedConfig;
@@ -49,30 +56,36 @@ export default function sexyDeclareType(): Plugin {
 
       const startTime = performance.now();
 
-      const compilerOptions: ts.CompilerOptions = {
-        declaration: true,
-        emitDeclarationOnly: true,
-        skipLibCheck: true,
-        target: ts.ScriptTarget.ESNext,
-        module: ts.ModuleKind.ESNext,
-        moduleResolution: ts.ModuleResolutionKind.Bundler,
-        outDir: path.resolve(config.root, config.build.outDir),
-        esModuleInterop: true,
-        jsx: ts.JsxEmit.Preserve,
-      };
+      const api = new API({ cwd: config.root });
 
-      const host = ts.createCompilerHost(compilerOptions);
-      const program = ts.createProgram(entryFiles, compilerOptions, host);
-      program.emit(undefined, undefined, undefined, true);
+      try {
+        const program = api.createProgram(entryFiles, {
+          declaration: true,
+          emitDeclarationOnly: true,
+          skipLibCheck: true,
+          target: ScriptTarget.ESNext,
+          module: ModuleKind.ESNext,
+          moduleResolution: ModuleResolutionKind.Bundler,
+          outDir: path.resolve(config.root, config.build.outDir),
+          esModuleInterop: true,
+          jsx: JsxEmit.Preserve,
+        });
+        const { diagnostics, emittedFiles } = program.emit();
 
-      const duration = ((performance.now() - startTime) / 1000).toFixed(2);
-      const filesCount = program
-        .getSourceFiles()
-        .filter((f) => !f.fileName.includes('node_modules')).length;
+        if (diagnostics.length > 0) {
+          console.warn(
+            `[sexy-declare-type] Some declarations were not generated.\n${formatDiagnostics(diagnostics, program)}`,
+          );
+        }
 
-      console.log(
-        `${styleText('green', '✓')} Sexy declarations ready in ${styleText('dim', `${duration}s`)} ${styleText('green', `(${filesCount} files)`)}`,
-      );
+        const duration = ((performance.now() - startTime) / 1000).toFixed(2);
+
+        console.log(
+          `${styleText('green', '✓')} Sexy declarations ready in ${styleText('dim', `${duration}s`)} ${styleText('green', `(${emittedFiles.length} files)`)}`,
+        );
+      } finally {
+        api.close();
+      }
     },
   };
 }
