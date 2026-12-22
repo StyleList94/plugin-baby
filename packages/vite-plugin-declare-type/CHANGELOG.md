@@ -1,5 +1,11 @@
 # @stylelish/vite-plugin-declare-type
 
+## 3.0.0
+
+### Major Changes
+
+- ee5d94a: Require TypeScript 7.1+ and generate declarations through its new `typescript/sync` API. Files whose declarations cannot be generated are now reported as a warning instead of being skipped silently. Stay on v2 for TypeScript 5 or 6
+
 ## 2.0.0
 
 ### Major Changes
